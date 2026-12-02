@@ -1,7 +1,7 @@
 // TikTok downloader Telegram bot, running as a Cloudflare Worker (serverless webhook).
 
 const TIKTOK_URL_RE =
-  /https?:\/\/(?:www\.)?(?:vm\.tiktok\.com|vt\.tiktok\.com|tiktok\.com)\/[\w\-./?=&%]+/i;
+  /https?:\/\/(?:www\.)?(?:vm\.tiktok\.com|vt\.tiktok\.com|tiktok\.com)\/[^\s]+/gi;
 
 export default {
   async fetch(request, env, ctx) {
@@ -51,7 +51,9 @@ async function handleUpdate(update, env) {
     await sendVideo(env, reply, video);
   } catch (err) {
     console.error(err);
-    await call(env, "sendMessage", { ...reply, text: "Couldn't download that video. The link may be private or removed." });
+    // Include the reason so failures can be diagnosed from the chat itself.
+    const reason = String(err?.message || err).slice(0, 200);
+    await call(env, "sendMessage", { ...reply, text: `Couldn't download that video: ${reason}` });
   }
 }
 
