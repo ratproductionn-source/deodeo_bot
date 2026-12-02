@@ -1,0 +1,8 @@
+name = "deodeo-bot"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Chats allowed to use the bot: your private chat + your group.
+# Secrets (BOT_TOKEN, WEBHOOK_SECRET) are set with `wrangler secret put`, never here.
+[vars]
+ALLOWED_CHATS = "7322712989,-5410734921"
